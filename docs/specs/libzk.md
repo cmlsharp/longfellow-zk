@@ -215,7 +215,7 @@ This section describes a method to serialize field elements, particularly when t
 
 Before a field element can be serialized, the context must specify the finite field. In most cases, the Circuit structure will specify the finite field, and all other aspects of the protocol will be defined by this field.
 
-A finite field or `FieldID` is specified using a variable-length encoding. Common finite fields have been assigned special 1-byte codes. An arbitrary prime-order finite field can be specified using the special `0xF_` byte followed by a variable number of bytes to specify the prime in little-endian order. For example, the 3 byte sequence `f11001` specifies F~257~. Similarly, a quadratic extension using the polynomial x^2 + 1 can be specified using the `0xE_` designators.
+A finite field or `FieldID` is specified using a variable-length encoding. Common finite fields have been assigned special 1-byte codes. An arbitrary prime-order finite field can be specified using the special `0xF_` byte, whose low nibble `n` selects a prime of `2^n` bytes (as in Table 1), followed by those `2^n` bytes specifying the prime in little-endian order. For example, the 3 byte sequence `f10101` specifies F~257~: the low nibble `1` selects a `2^1 = 2`-byte prime, and the little-endian bytes `01 01` encode 257. Similarly, a quadratic extension using the polynomial x^2 + 1 can be specified using the `0xE_` designators.
 
 Finite field                  |  FieldID
 ------------------------------|-------------:
